@@ -245,3 +245,13 @@ When running /init, or otherwise creating a project instruction file:
 - Keep `AGENTS.md` tool-neutral. Title it `# AGENTS.md` and open with "This file provides guidance to AI coding agents (Claude Code, Codex, and others) working in this repository."
 - If a `CLAUDE.md` with real content already exists, move its content into `AGENTS.md` and replace it with the import line.
 - If an `AGENTS.md` already exists, improve it in place and add the `CLAUDE.md` import if missing.
+
+## Helper scripts
+
+Reusable helpers live in the `scripts` repo under `claude/`. Mac: `~/Documents/scripts/claude/mac/*.sh`. Windows: same repo, `claude\windows\*.ps1` (PowerShell 5.1+). Same base name, arguments and output on both.
+
+- Use them instead of hand-writing grep/find/git pipelines. `claude/README.md` has the argument table, and the set grows, so check the folder.
+- Current set: `search_code`, `find_def`, `tree`, `git_overview`, `git_changed`, `ascii_check`, `pkg_info`, `port_who`.
+- Run `ascii_check` on changed files before finishing. It enforces the text output rules above.
+- When a pipeline gets written more than once, add it there: both platform versions in the same change, shared helpers in `lib/common.*`, outputs diffed with `pwsh` on the Mac, a new row in `claude/README.md`.
+- Do not commit in that repo unasked.
