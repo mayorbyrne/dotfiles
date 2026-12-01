@@ -30,6 +30,7 @@ shared/ai/
     settings.json
     keybindings.json
     commands/i18n-extract.md
+    hooks/statusline.sh
     skills/release-docs/
   codex/
     AGENTS.md
@@ -125,9 +126,8 @@ Handled in the shipped config:
 - Hardcoded user-profile paths in `settings.json` were replaced with
   `$USERPROFILE` and `$HOME`. Those hook commands run through a shell, so the
   expansion works on Windows (git bash) and on Linux/macOS alike.
-- The `statusLine` command is wrapped in a file test, so it is a no-op where
-  `statusline.ps1` is absent. Non-Windows machines override `statusLine` in
-  `~/.config/dotfiles/claude.work.json`.
+- The `statusLine` command picks its script by file test: `statusline.sh` on
+  Linux and macOS, `statusline.ps1` on Windows.
 - `~/.claude/settings.local.json` is not a user-level file (Claude Code only
   reads it inside a project), so it cannot carry per-machine overrides.
 - Work-specific entries (plugin marketplace, Codex project trust, local

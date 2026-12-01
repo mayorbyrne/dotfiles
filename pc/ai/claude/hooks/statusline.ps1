@@ -20,7 +20,11 @@ if (-not [string]::IsNullOrWhiteSpace($Branch)) {
 }
 
 if ($json.model.display_name) {
-    $Parts += "${Dim}$($json.model.display_name)${Reset}"
+    $Model = "${Dim}$($json.model.display_name)${Reset}"
+    if ($json.effort.level) {
+        $Model += " ${Esc}[38;5;208m[$($json.effort.level)]${Reset}"
+    }
+    $Parts += $Model
 }
 
 $CtxPct = $json.context_window.used_percentage
