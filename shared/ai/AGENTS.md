@@ -248,7 +248,7 @@ When running /init, or otherwise creating a project instruction file:
 
 ## Helper scripts
 
-Reusable helpers live in the `scripts` repo under `claude/`. Mac: `~/Documents/scripts/claude/mac/*.sh`. Windows: same repo, `claude\windows\*.ps1` (PowerShell 5.1+). Same base name, arguments and output on both.
+Reusable helpers live in the `scripts` repo under `claude/`. Mac: `~/Documents/scripts/claude/mac/*.sh`. Windows: `%USERPROFILE%\scripts\claude\windows\*.ps1` (PowerShell 5.1+). Same base name, arguments and output on both.
 
 - Use them instead of hand-writing grep/find/git pipelines. `claude/README.md` has the argument table, and the set grows, so check the folder.
 - Current set: `search_code`, `find_def`, `tree`, `git_overview`, `git_changed`, `ascii_check`, `pkg_info`, `port_who`.
