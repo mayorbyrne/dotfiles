@@ -47,6 +47,7 @@ If any are chosen, `npx skills@latest add mattpocock/skills -g` installs those s
 | `shared/ai/claude/commands/i18n-extract.md` | `~/.claude/commands/i18n-extract.md` |
 | `shared/ai/claude/skills/release-docs` | `~/.claude/skills/release-docs` |
 | `pc/ai/claude/hooks/statusline.ps1` | `~/.claude/hooks/statusline.ps1` (Windows only) |
+| `shared/ai/claude/hooks/statusline.sh` | `~/.claude/hooks/statusline.sh` (Linux/macOS only) |
 | `shared/ai/AGENTS.md` | `~/.codex/AGENTS.md` |
 | `shared/ai/codex/rules/default.rules` | `~/.codex/rules/default.rules` |
 | `shared/ai/codex/skills/artisan-mode` | `~/.codex/skills/artisan-mode` |
@@ -103,8 +104,8 @@ Machine drift:
 - `~/.claude/settings.local.json` is not a user-level file. Claude Code only
   reads `settings.local.json` inside a project's `.claude/` folder, so
   per-machine overrides go in `~/.config/dotfiles/claude.work.json` instead.
-- The synced `statusLine` runs `statusline.ps1` and is guarded by a file test, so
-  it is a no-op on Linux and macOS. Override it in the Claude overlay there.
+- The synced `statusLine` picks its script by file test: `statusline.sh` on
+  Linux and macOS (needs `jq`), `statusline.ps1` on Windows.
 - Claude Code rewrites `~/.claude/settings.json` in place. Those edits
   stay on the machine. Copy anything worth keeping into the repo file or the
   overlay, then rerun the script.
